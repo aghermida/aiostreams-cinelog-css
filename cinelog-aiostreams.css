@@ -306,6 +306,33 @@ html:root [data-ui="mobile-nav"] > * {
   box-shadow: var(--cl-shadow-sm);
 }
 
+/* Estilo «Bar» de la barra superior (Settings → Interface → Top bar → Bar), el
+   más parecido a la cabecera de CineLog: una sola banda pegada arriba. AIOStreams
+   pinta esa banda como un cristal (.glass-surface, hijo directo de la barra) con
+   un fondo gris translúcido y una textura; aquí toma el color de la cabecera de
+   CineLog (casi opaco, con su desenfoque y su línea inferior) y los dos grupos de
+   dentro (páginas, ajustes y foto) dejan de ser rectángulos aparte: sin fondo,
+   sin borde y sin sombra. En el estilo de píldoras no cambia nada.
+   «html:root» más dos atributos (0,3,1) gana al cristal (0,2,0). */
+html:root [data-ui="top-tabs"][data-style="bar"] > .glass-surface {
+  background-color: var(--cl-bar);
+  background-image: none;
+  border-bottom-color: var(--cl-line);
+}
+html:root [data-ui="top-tabs"][data-style="bar"] :is([data-ui="top-tabs-pages"], [data-ui="top-tabs-end"]) {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* El menú de la foto, en este estilo, cuelga bajo la barra con el cristal gris de
+   AIOStreams; toma el color de los menús de CineLog (--cl-surface-2). La capa que
+   lo contiene (top-menu) cubre toda la pantalla: solo se pinta su panel. */
+html:has([data-ui="top-tabs"][data-style="bar"]) [data-ui="top-menu"] > .glass-surface {
+  background-color: var(--cl-surface-2);
+  background-image: none;
+  border-color: var(--cl-line);
+}
+
 /* ───── Barra lateral, raíl táctil y raíl de TV ─────────────────────────────
    Sin poder verlas con la configuración actual: mismo criterio que la
    cabecera de CineLog y nada más. */
