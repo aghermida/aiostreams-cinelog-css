@@ -1,0 +1,952 @@
+/* cinelog-aiostreams.css — AIOStreams con la identidad de CineLog.
+   Archivo único montado a partir de varias zonas (cada una empieza en una línea «>>>>> NN-nombre.css <<<<<»).
+   Zonas: 00-tokens · 10-base · 20-nav · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 80-avisos · 85-acceso · 99-red-de-seguridad
+   Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639). Tras cada actualización
+   de AIOStreams, comprobar que los nombres que usa este CSS siguen existiendo.
+   Quitarlo: borrar la línea @import del cuadro de CSS personalizado, o abrir
+   la web con ?safe al final de la dirección. */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* >>>>> 00-tokens.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   00 · TOKENS
+   Los valores de CineLog con prefijo --cl-
+   para no chocar con --brand, --border… de AIOStreams. Después, el bloque
+   «html:root» hace que las variables de AIOStreams apunten a estos tokens:
+   así cambia casi toda la app sin tocar un solo componente.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Superficies: de más oscura a más clara. Nunca negro puro ni gris neutro */
+  --cl-bg: #08080f;
+  --cl-surface: #111120;
+  --cl-surface-2: #1a1a2e;
+  --cl-surface-3: #222238;
+
+  /* Texto: crema, no blanco. El terciario cumple 4,5:1 sobre las 4 superficies */
+  --cl-text: #ede8d8;
+  --cl-text-muted: #c4c0d2;
+  --cl-text-faint: #8c889f;
+
+  /* Un solo acento: acción, selección, visto */
+  --cl-brand: #e8c86a;
+  --cl-brand-strong: #c9a048;
+  --cl-brand-tint: rgba(232, 200, 106, 0.12);
+  --cl-on-brand: #08080f; /* texto sobre dorado: 12,26:1 (el blanco da 1,63:1) */
+
+  /* Estados. El rojo de TEXTO es más claro: #e05252 no llega a 4,5:1 sobre los menús */
+  --cl-danger: #e05252;
+  --cl-danger-text: #e07878;
+  --cl-success: #4caf50;
+
+  /* Líneas, hover y barra (derivados del propio CineLog) */
+  --cl-line: rgba(255, 255, 255, 0.08);
+  --cl-hover: rgba(255, 255, 255, 0.05);
+  --cl-bar: rgba(8, 8, 15, 0.94);
+
+  /* Tipografía */
+  --cl-font-display: 'Playfair Display', Georgia, serif;
+  --cl-font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Forma */
+  --cl-radius-sm: 4px;
+  --cl-radius-md: 8px;
+  --cl-radius-lg: 12px;
+  --cl-radius-xl: 16px;
+  --cl-radius-pill: 999px;
+  --cl-control-h: 44px;
+
+  /* Sombras */
+  --cl-shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --cl-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --cl-shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.7);
+
+  /* Movimiento: corto y sin rebotes */
+  --cl-dur-fast: 0.15s;
+  --cl-dur: 0.2s;
+  --cl-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Escalas del documento de diseño */
+  --cl-space-1: 0.25rem;
+  --cl-space-2: 0.5rem;
+  --cl-space-3: 0.75rem;
+  --cl-space-4: 1rem;
+  --cl-space-5: 1.5rem;
+  --cl-space-6: 2rem;
+  --cl-space-7: 3rem;
+  --cl-fs-xs: 0.7rem;
+  --cl-fs-sm: 0.8rem;
+  --cl-fs-md: 0.875rem;
+  --cl-fs-base: 1rem;
+  --cl-fs-lg: 1.25rem;
+  --cl-fs-xl: 1.75rem;
+  --cl-fs-2xl: 3rem;
+  --cl-fs-display: 5.5rem;
+
+  /* Escala de dorado, en el formato «R G B» que usa AIOStreams.
+     50–500: la fórmula de AIOStreams con #e8c86a (igual que si pusieras ese
+     Accent en Ajustes). 600 = oro pulsado de CineLog. 700–950: ese oro oscurecido. */
+  --cl-brand-50: 254 249 240;
+  --cl-brand-100: 251 241 218;
+  --cl-brand-200: 247 230 188;
+  --cl-brand-300: 243 219 158;
+  --cl-brand-400: 237 208 129;
+  --cl-brand-500: 232 200 106;
+  --cl-brand-600: 201 160 72;
+  --cl-brand-700: 168 134 62;
+  --cl-brand-800: 136 109 52;
+  --cl-brand-900: 106 85 43;
+  --cl-brand-950: 77 62 33;
+
+  /* Escala de grises: 950–700 = las cuatro superficies; 500 = texto terciario;
+     300 = texto secundario; 200 = crema (de aquí sale --foreground); 600, 400,
+     100 y 50 interpolados. */
+  --cl-gray-50: 251 250 247;
+  --cl-gray-100: 246 243 235;
+  --cl-gray-200: 237 232 216;
+  --cl-gray-300: 196 192 210;
+  --cl-gray-400: 168 164 184;
+  --cl-gray-500: 140 136 159;
+  --cl-gray-600: 64 62 85;
+  --cl-gray-700: 34 34 56;
+  --cl-gray-800: 26 26 46;
+  --cl-gray-900: 17 17 32;
+  --cl-gray-950: 8 8 15;
+}
+
+/* «html:root» (especificidad 0,1,1) gana a los colores del tema (:root, 0,1,0)
+   y al CSS del servidor, sin usar !important y da igual el orden de carga. */
+html:root {
+  --background: var(--cl-bg);
+  --paper: var(--cl-surface);
+  --foreground: var(--cl-text);
+  --muted: var(--cl-text-muted);
+  --muted-highlight: var(--cl-text);
+  --border: var(--cl-line);
+  --ring: var(--cl-brand);
+  --subtle: var(--cl-hover);
+  --subtle-highlight: var(--cl-line);
+  --brand: var(--cl-brand);
+  --radius: var(--cl-radius-md);
+  --radius-md: var(--cl-radius-md);
+  --red: var(--cl-danger-text);
+  --green: var(--cl-success);
+  /* --orange, --blue, --yellow, --purple, --pink y --gray: CineLog no los define;
+     se dejan los de AIOStreams a propósito. */
+
+  --color-brand-default: var(--cl-brand-500);
+  --color-brand-50: var(--cl-brand-50);
+  --color-brand-100: var(--cl-brand-100);
+  --color-brand-200: var(--cl-brand-200);
+  --color-brand-300: var(--cl-brand-300);
+  --color-brand-400: var(--cl-brand-400);
+  --color-brand-500: var(--cl-brand-500);
+  --color-brand-600: var(--cl-brand-600);
+  --color-brand-700: var(--cl-brand-700);
+  --color-brand-800: var(--cl-brand-800);
+  --color-brand-900: var(--cl-brand-900);
+  --color-brand-950: var(--cl-brand-950);
+
+  --color-gray-50: var(--cl-gray-50);
+  --color-gray-100: var(--cl-gray-100);
+  --color-gray-200: var(--cl-gray-200);
+  --color-gray-300: var(--cl-gray-300);
+  --color-gray-400: var(--cl-gray-400);
+  --color-gray-500: var(--cl-gray-500);
+  --color-gray-600: var(--cl-gray-600);
+  --color-gray-700: var(--cl-gray-700);
+  --color-gray-800: var(--cl-gray-800);
+  --color-gray-900: var(--cl-gray-900);
+  --color-gray-950: var(--cl-gray-950);
+}
+
+/* >>>>> 10-base.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   10 · BASE
+   Tipografía, grano de película, aro de enfoque y neutralizar «Fondo desde
+   ilustración». Nada de aquí es de un componente concreto.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Fuentes de CineLog. El script de montaje sube esta línea al principio del
+   archivo: un @import solo vale si es lo primero. Si Google Fonts no responde,
+   la app cae a la letra del sistema y no se rompe nada. */
+
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--cl-font-body);
+}
+
+/* Titulares y cifras grandes: Playfair Display. Todo lo demás, DM Sans. */
+[data-ui="page-title"],
+[data-ui="hero-title"],
+[data-ui="item-title"],
+[data-ui="media-row-title"],
+[data-ui="section-title"] {
+  font-family: var(--cl-font-display);
+  font-weight: 700;
+}
+[data-ui="hero-title"],
+[data-ui="item-title"] {
+  font-weight: 900;
+}
+
+/* ───── Grano de película ───────────────────────────────────────────────────
+   Ruido SVG al 3,5 % sobre la página, como CineLog. Reglas:
+   · nunca con el vídeo ocupando la ventana (html.playing) ni en TV;
+   · z-index 30: por debajo de la barra y del mini-reproductor (los dos z-40)
+     y de los diálogos (z-50), así que nunca los cubre;
+   · se apaga si detrás de la página suena un tráiler (cualquier vídeo). */
+html:not(.playing):not([data-tv]) body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+html:has(:is([data-ui="item-trailer"], [data-ui="hero-trailer"], [data-ui="trailer-preview-video"], [data-ui="trailer-preview-embed"]) :is(video, iframe)) body::after {
+  display: none;
+}
+
+/* ───── Aro de enfoque ───────────────────────────────────────────────
+   AIOStreams ya dibuja un aro de 2 px con var(--ring) —que aquí es el dorado—
+   en los elementos normales y, en los que «dibujan su propio foco»
+   (data-focus="own": tarjetas, botones con marco), en su marco
+   [data-focus-frame]. Un aro mío encima saldría DOBLE (lo vi al leer su CSS),
+   así que no se añade ninguno general.
+   Solo falta cubrir un hueco: los «own» sin marco (los botones de la barra de
+   navegación) se quedan sin aro. Para esos, y solo con teclado o mando (con clic
+   o dedo AIOStreams marca html[data-pointer-focus]), el mismo aro dorado.
+   En TV, más grueso, igual que el suyo. */
+html:not([data-pointer-focus]) [data-focus~="own"]:not(:has([data-focus-frame])):not([data-focus-frame]):focus-visible {
+  outline: 2px solid var(--cl-brand);
+  outline-offset: 2px;
+}
+html[data-tv]:not([data-pointer-focus]) [data-focus~="own"]:not(:has([data-focus-frame])):not([data-focus-frame]):focus-visible {
+  outline-width: 3px;
+}
+
+/* ───── «Fondo desde ilustración» (data-art-wash) ───────────────────────────
+   Esa opción tiñe menús y ajustes con los colores del póster, y choca con una
+   paleta fija. AIOStreams reasigna las variables dentro de esos paneles con
+   una regla de especificidad 0,3,1; esta repite exactamente su selector (misma
+   especificidad) y, como va después, devuelve los colores de CineLog.
+   Se recomienda apagar la opción; esto es la red por si se deja encendida. */
+html[data-art-wash]:not(.playing) :is(.UI-Popover__root, .UI-DropdownMenu__root, .UI-DropdownMenu__subContent, .UI-ContextMenu__root, .UI-Select__content, .UI-Tooltip__root, .UI-Modal__content, .UI-Drawer__content, .UI-Input__root, [data-ui=settings-card], [data-ui=settings-tab-group], [data-ui=pill-tabs], [data-ui=guide]) {
+  --background: var(--cl-bg);
+  --paper: var(--cl-surface);
+  --color-gray-50: var(--cl-gray-50);
+  --color-gray-100: var(--cl-gray-100);
+  --color-gray-200: var(--cl-gray-200);
+  --color-gray-300: var(--cl-gray-300);
+  --color-gray-400: var(--cl-gray-400);
+  --color-gray-500: var(--cl-gray-500);
+  --color-gray-600: var(--cl-gray-600);
+  --color-gray-700: var(--cl-gray-700);
+  --color-gray-800: var(--cl-gray-800);
+  --color-gray-900: var(--cl-gray-900);
+  --color-gray-950: var(--cl-gray-950);
+}
+
+/* >>>>> 20-nav.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   20 · NAVEGACIÓN
+   Barra superior, barra inferior del móvil, barra lateral,
+   raíles y TV. Solo colores, píldoras y dianas: la maqueta es la de AIOStreams.
+   Entrada actual = atributo aria-current (no hay clase estable).
+
+   Por qué aquí se usa «html:root» delante de varios selectores: AIOStreams pinta
+   el cristal de la barra y el color de sus entradas con reglas de especificidad
+   (0,2,0) y (0,4,0). Con «html:root» (0,1,1) más los atributos propios se gana
+   sin !important y sin depender del orden de carga. Si una actualización cambia
+   esas reglas, lo peor que pasa es que la barra vuelve a su cristal gris.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── Píldoras de navegación (top-tabs, top-menu, tv-rail, corner-menu) ─── */
+[data-ui="nav-item"] {
+  font-weight: 500;
+  transition: color var(--cl-dur) var(--cl-ease-out), background-color var(--cl-dur) var(--cl-ease-out);
+}
+/* Entradas que NO son la actual: gris lavanda claro (en AIOStreams, blanco al 80 %) */
+html:root [data-ui="top-tabs"] [data-ui="nav-item"]:not([aria-current="page"]),
+html:root [data-ui="mobile-nav"] [data-ui="mobile-nav-item"]:not([aria-current="page"]),
+html:root :is(.glass-surface, [data-ui="top-tabs"]) [data-ui="top-menu-page"]:not([aria-current="page"]) {
+  color: var(--cl-text-muted);
+}
+html:root [data-ui="top-tabs"] [data-ui="nav-item"]:not([aria-current="page"]):hover,
+html:root [data-ui="mobile-nav"] [data-ui="mobile-nav-item"]:not([aria-current="page"]):hover,
+html:root :is(.glass-surface, [data-ui="top-tabs"]) [data-ui="top-menu-page"]:not([aria-current="page"]):hover {
+  color: var(--cl-text);
+}
+/* La actual: dorado sobre dorado tenue (CineLog: .nav-link.active) */
+[data-ui="nav-item"][aria-current],
+[data-ui="mobile-nav-item"][aria-current],
+[data-ui="rail-item"][aria-current],
+[data-ui="top-menu-page"][aria-current],
+.UI-VerticalMenu__item[data-current="true"] {
+  background-color: var(--cl-brand-tint);
+  color: var(--cl-brand);
+  font-weight: 600;
+}
+
+/* ───── Barra superior y barra inferior del móvil ───────────────────────────
+   El cristal de AIOStreams (desenfoque y brillo) se queda; cambia el color:
+   el de la cabecera de CineLog, con su línea y su sombra. */
+html:root [data-ui="top-tabs-pages"],
+html:root [data-ui="top-tabs-end"],
+html:root [data-ui="mobile-nav"] > * {
+  background-color: var(--cl-bar);
+  border-color: var(--cl-line);
+  box-shadow: var(--cl-shadow-sm);
+}
+
+/* ───── Barra lateral, raíl táctil y raíl de TV ─────────────────────────────
+   Sin poder verlas con la configuración actual: mismo criterio que la
+   cabecera de CineLog y nada más. */
+html:root :is([data-ui="sidebar"], [data-ui="touch-rail"], [data-ui="tv-rail"]) {
+  background-color: var(--cl-bar);
+  border-color: var(--cl-line);
+}
+[data-ui="rail-item"] {
+  color: var(--cl-text-muted);
+}
+
+/* ───── Dianas táctiles ≥44 px, solo en pantallas táctiles ─────────── */
+@media (pointer: coarse) {
+  [data-ui="nav-item"],
+  [data-ui="mobile-nav-item"],
+  [data-ui="rail-item"],
+  [data-ui="media-row-nav"] button {
+    min-height: var(--cl-control-h);
+    min-width: var(--cl-control-h);
+  }
+}
+
+/* >>>>> 25-menus.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   25 · MENÚS Y DESPLEGABLES
+   Menú de la cuenta, menú de una tarjeta, clic derecho, selectores y popovers.
+   De fábrica los menús usan --background (casi negro); CineLog los sube a
+   --cl-surface-2, que es lo que «flota o se escribe».
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.UI-DropdownMenu__root,
+.UI-DropdownMenu__subContent,
+.UI-ContextMenu__root,
+.UI-Popover__root,
+.UI-HoverCard__root,
+.UI-Tooltip__root,
+.UI-Select__content {
+  background-color: var(--cl-surface-2);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+
+/* Ítems de radio 8 dentro de un menú de radio 12 (CineLog: .more-item) */
+.UI-DropdownMenu__item,
+.UI-ContextMenu__item,
+.UI-Select__item {
+  border-radius: var(--cl-radius-md);
+}
+/* El resaltado (hover/teclado) es --subtle = --cl-hover por los tokens.
+   El ítem actual sí es dorado: */
+.UI-DropdownMenu__item[data-state="checked"],
+.UI-ContextMenu__item[data-state="checked"],
+.UI-Select__item[data-state="checked"] {
+  background-color: var(--cl-brand-tint);
+  color: var(--cl-brand);
+}
+.UI-DropdownMenu__separator,
+.UI-ContextMenu__separator {
+  background-color: var(--cl-line);
+}
+
+/* Menú de la cuenta y menú de una ficha (son el propio panel desplegable).
+   OJO: [data-ui="top-menu"] NO va aquí: es la capa que cubre TODA la pantalla (fixed inset-0)
+   mientras el menú de la barra está abierto; pintarla tapaba la página entera.
+   El panel de ese menú ya toma su color del cristal de la barra (zona 20-nav). */
+[data-ui="account-menu"],
+[data-ui="item-menu"] {
+  background-color: var(--cl-surface-2);
+  border-color: var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+
+/* >>>>> 30-inicio.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   30 · INICIO: BANNER Y FILAS
+   El banner (hero), sus botones y las filas que lo siguen.
+   La acción principal de CineLog siempre es dorada: «Play» pasa de blanco
+   (intent «white» de AIOStreams) a dorado con texto #08080f.
+   Dos atributos en cada selector ([data-ui][data-name]) bastan para ganar a
+   las clases de la app sin usar !important.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── Botón principal: dorado ──────────────────────────────────────────── */
+[data-ui="hero-action"][data-name="play"] {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand);
+  border-color: transparent;
+  font-weight: 600;
+  transition: background-color var(--cl-dur) var(--cl-ease-out), transform var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="hero-action"][data-name="play"]:hover,
+[data-ui="hero-action"][data-name="play"]:active {
+  background-color: var(--cl-brand-strong);
+  color: var(--cl-on-brand);
+}
+
+/* ───── Botón de contorno: píldora de borde tenue, dorado al pasar ───────── */
+[data-ui="hero-action"][data-name="info"] {
+  color: var(--cl-text);
+  border-color: var(--cl-text-faint);
+  background-color: color-mix(in srgb, var(--cl-bg) 40%, transparent);
+  transition: border-color var(--cl-dur) var(--cl-ease-out), color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="hero-action"][data-name="info"]:hover {
+  color: var(--cl-text);
+  border-color: var(--cl-brand);
+  background-color: color-mix(in srgb, var(--cl-bg) 40%, transparent);
+}
+
+/* ───── Filas ────────────────────────────────────────────────────────────── */
+/* Título de fila en Playfair (la fuente la pone 10-base); el enlace de la
+   derecha («Activity», «Ver todo») en dorado, como .k-link de CineLog */
+[data-ui="media-row-action"] .UI-Button__root {
+  color: var(--cl-brand);
+  font-weight: 500;
+}
+[data-ui="media-row-action"] .UI-Button__root:hover {
+  color: var(--cl-brand);
+  text-decoration: underline;
+}
+
+/* Subtítulo del banner: crema secundario (--muted) ya llega por tokens */
+[data-ui="hero-meta"] {
+  color: var(--cl-text-muted);
+}
+
+/* Punto del banner que se está viendo: dorado (de fábrica es blanco; los demás se quedan como están).
+   html:root para ganar a la clase bg-white de Tailwind, que se aplica en el mismo elemento. */
+html:root [data-ui="hero-dot"][data-current] {
+  background-color: var(--cl-brand);
+}
+
+/* >>>>> 40-tarjetas.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   40 · TARJETAS
+   Póster primero: radio 12, borde de 2 px transparente que se vuelve dorado al
+   pasar el ratón; visto = borde dorado. Al pasar el ratón la tarjeta sube 5 px
+   con sombra (solo con ratón, nunca en TV ni con «reducir movimiento»).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+[data-ui="poster-card-image"],
+[data-ui="wide-card-image"] {
+  border: 2px solid transparent;
+  border-radius: var(--cl-radius-lg);
+  transition: border-color var(--cl-dur) var(--cl-ease-out), box-shadow var(--cl-dur) var(--cl-ease-out);
+}
+
+/* Hover y foco por teclado: borde dorado al 20 % */
+[data-ui="poster-card"]:is(:hover, :focus-visible) [data-ui="poster-card-image"],
+[data-ui="wide-card"]:is(:hover, :focus-within) [data-ui="wide-card-image"] {
+  border-color: color-mix(in srgb, var(--cl-brand) 20%, transparent);
+}
+
+/* Visto: borde dorado (identidad de CineLog: «dorado = visto») */
+[data-ui="poster-card"][data-watched] [data-ui="poster-card-image"],
+[data-ui="wide-card"][data-watched] [data-ui="wide-card-image"] {
+  border-color: var(--cl-brand);
+}
+
+/* Elevación: solo con ratón fino y sin «reducir movimiento» */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not([data-tv]) :is([data-ui="poster-card"], [data-ui="wide-card"]) {
+    transition: transform var(--cl-dur) var(--cl-ease-out);
+  }
+  html:not([data-tv]) :is([data-ui="poster-card"], [data-ui="wide-card"]):hover {
+    transform: translateY(-5px);
+  }
+  html:not([data-tv]) :is([data-ui="poster-card"]:hover [data-ui="poster-card-image"], [data-ui="wide-card"]:hover [data-ui="wide-card-image"]) {
+    box-shadow: var(--cl-shadow-md);
+  }
+}
+
+/* Texto: título crema; subtítulo en el terciario que SÍ cumple 4,5:1 */
+[data-ui="poster-card-title"],
+[data-ui="wide-card-title"] {
+  color: var(--cl-text);
+}
+[data-ui="poster-card-subtitle"],
+[data-ui="wide-card-subtitle"],
+[data-ui="wide-card-meta"] {
+  color: var(--cl-text-faint);
+}
+
+/* Icono de reproducir de la tarjeta apaisada */
+[data-ui="wide-card-play"] {
+  color: var(--cl-brand);
+}
+
+/* ───── Insignia de visto y contador de episodios ───────────────────────────
+   AIOStreams los pinta con bg-brand-500 y texto blanco fijo: sobre dorado da
+   1,63:1. Se pone el texto oscuro (12,26:1). */
+[data-ui="watched-badge"],
+[data-ui="unwatched-count"] {
+  color: var(--cl-on-brand);
+}
+
+/* >>>>> 50-ficha.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   50 · PÁGINA DE UN TÍTULO (ficha)
+   Botones de acción, géneros, enlaces externos, reparto y detalles.
+   Misma regla que el banner: la acción principal es dorada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── «Play» de la ficha: dorado (en AIOStreams es blanco sobre negro) ───── */
+[data-ui="item-action"][data-name="play"] {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand);
+  border-color: transparent;
+  font-weight: 600;
+  transition: background-color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="item-action"][data-name="play"]:hover,
+[data-ui="item-action"][data-name="play"]:active {
+  background-color: var(--cl-brand-strong);
+  color: var(--cl-on-brand);
+}
+
+/* El resto de acciones (tráiler, visto, favorito…) ya llegan con los colores
+   de los tokens: gris crema, «visto» dorado y «favorito» en el rojo de texto. */
+
+/* ───── Géneros: chips de CineLog (borde tenue, texto crema) ──────────────── */
+[data-ui="item-genre"] {
+  color: var(--cl-text);
+  border-color: var(--cl-line);
+  background-color: var(--cl-hover);
+}
+
+/* ───── «More» de la sinopsis: dorado al pasar (en AIOStreams, blanco) ────── */
+[data-ui="overview-more"]:hover,
+[data-ui="overview-more"]:focus-visible {
+  color: var(--cl-brand);
+}
+
+/* ───── Reparto: foto circular con anillo dorado al pasar ─────────────────── */
+[data-ui="person-card-image"] {
+  border: 2px solid transparent;
+  transition: border-color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="person-card"]:is(:hover, :focus-visible) [data-ui="person-card-image"] {
+  border-color: color-mix(in srgb, var(--cl-brand) 40%, transparent);
+}
+[data-ui="person-card-name"] {
+  color: var(--cl-text);
+}
+[data-ui="person-card-role"] {
+  color: var(--cl-text-faint);
+}
+
+/* ───── Enlaces externos (IMDb, TMDB…) ─────────────────────────────────────── */
+[data-ui="external-link"] {
+  color: var(--cl-text-muted);
+  transition: color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="external-link"]:hover {
+  color: var(--cl-brand);
+}
+
+/* ───── Detalles (estudios, países…) ───────────────────────────────────────── */
+[data-ui="item-tagline"] {
+  color: var(--cl-text-muted);
+}
+[data-ui="item-detail"] dt,
+[data-ui="item-detail"] > :first-child {
+  color: var(--cl-text-faint);
+}
+
+/* >>>>> 60-controles.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   60 · CONTROLES COMPARTIDOS
+   Diálogos, campos, interruptores, paneles, chips y avisos. Lo que usan casi
+   todas las pantallas; las reglas de una pantalla concreta están en 65-pantallas.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── Diálogos (versiones, reproducir en…, valorar, compartir…) ───────────
+   Panel --cl-surface (ya llega por --paper), borde fino, radio 16 (ya viene) y
+   la sombra grande de CineLog; capa de fondo del color de la página al 70 %. */
+.UI-Modal__overlay {
+  background-color: color-mix(in srgb, var(--cl-bg) 70%, transparent);
+}
+.UI-Modal__content {
+  border-color: var(--cl-line);
+  box-shadow: var(--cl-shadow-lg);
+}
+.UI-Modal__title {
+  font-family: var(--cl-font-display);
+  font-weight: 700;
+}
+.UI-Modal__description {
+  color: var(--cl-text-muted);
+}
+
+/* ───── Paneles: ajustes, grupos de pestañas, tarjetas ────────────────────── */
+.UI-Card__root,
+[data-ui="settings-card"],
+[data-ui="settings-tab-group"] {
+  background-color: var(--cl-surface);
+  border-color: var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+}
+
+/* ───── Campos: texto, área de texto, selectores ────────────────────────────
+   Un tono por encima de la superficie (surface-2) para que se vean sobre un
+   panel o un diálogo. La forma (píldora o recta) la decide AIOStreams según el
+   sitio; el foco dorado ya lo da --brand (borde + anillo). */
+.UI-Input__root,
+.UI-Textarea__root,
+.UI-Select__root,
+[data-ui="search-input"],
+[data-ui="catalog-picker"],
+[data-ui="genre-picker"],
+[data-ui="live-group-picker"],
+[data-ui="live-day-picker"] {
+  background-color: var(--cl-surface-2);
+  border-color: var(--cl-line);
+}
+
+/* ───── Interruptor ─────────────────────────────────────────────────────────
+   Apagado: un tono por encima del panel. Encendido: dorado (--brand). */
+html:root .UI-Switch__root[data-state="unchecked"] {
+  background-color: var(--cl-surface-3);
+}
+html:root .UI-Switch__root[data-state="checked"] {
+  background-color: var(--cl-brand);
+}
+
+/* ───── Chips y pestañas en píldora ─────────────────────────────────────────
+   Seleccionado = dorado con texto #08080f (12,26:1), igual que los chips de
+   CineLog. Cubre «Películas / Series», «Todo / Sin ver», los filtros rápidos de
+   las versiones y los géneros. Se escribe con aria-selected: es el atributo que
+   usa AIOStreams para saber cuál está elegido (no depende de ninguna clase). */
+html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui="genre-pill"]):is([aria-selected="true"], [aria-pressed="true"], [data-selected="true"]) {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand);
+  font-weight: 600;
+}
+html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui="genre-pill"]):is([aria-selected="true"], [aria-pressed="true"], [data-selected="true"]):hover {
+  background-color: var(--cl-brand-strong);
+}
+
+/* ───── Pestañas de Ajustes ─────────────────────────────────────────────────
+   Salen dos veces en el DOM (móvil y escritorio): se acota a la página de
+   ajustes. La actual = dorado sobre dorado tenue, como la barra superior. */
+[data-page="settings"] [data-ui="settings-tab"][data-state="active"] {
+  background-color: var(--cl-brand-tint);
+  color: var(--cl-brand);
+  font-weight: 600;
+}
+
+/* ───── Teclas (atajos de teclado) ──────────────────────────────────────────── */
+[data-ui="shortcut-keys"] > *,
+[data-ui="key-caps"] > *,
+[data-ui="key-caps"] {
+  background-color: var(--cl-surface-3);
+  border-color: var(--cl-line);
+  border-radius: var(--cl-radius-sm);
+  color: var(--cl-text);
+}
+
+/* >>>>> 65-pantallas.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   65 · PANTALLAS
+   Persona, calendario y búsqueda. El resto de pantallas (descubrir, actividad,
+   listas, descargas, televisión en directo, guía, ajustes) heredan los tokens y
+   los controles de 60-controles: no necesitan regla propia.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── Página de una persona ─────────────────────────────────────────────── */
+[data-ui="person-header"] :is(h1, h2) {
+  font-family: var(--cl-font-display);
+  font-weight: 900;
+}
+[data-ui="person-photo"] {
+  border-radius: var(--cl-radius-lg);
+  border: 1px solid var(--cl-line);
+}
+[data-ui="person-dates"] {
+  color: var(--cl-text-muted);
+}
+
+/* ───── Calendario ──────────────────────────────────────────────────────────
+   Cada día es una tarjeta de la superficie de CineLog con borde fino; el de hoy
+   lleva el borde dorado (el círculo dorado del número ya viene del acento). */
+[data-ui="calendar-grid"] {
+  border-color: var(--cl-line);
+}
+[data-ui="calendar-day"] {
+  background-color: var(--cl-surface);
+  box-shadow: inset 0 0 0 1px var(--cl-line);
+}
+[data-ui="calendar-day"][data-today="true"] {
+  box-shadow: inset 0 0 0 1px var(--cl-brand);
+}
+
+/* ───── Búsqueda: sugerencias e historial ───────────────────────────────────
+   Listas desplegables: el mismo estilo que cualquier menú de CineLog. */
+[data-ui="search-suggestions"],
+[data-ui="search-history-menu"] {
+  background-color: var(--cl-surface-2);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+[data-ui="search-suggestion"] {
+  border-radius: var(--cl-radius-md);
+}
+
+/* >>>>> 70-versiones.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   70 · VERSIONES (el diálogo que sale al pulsar Play)
+   La lista de enlaces con sus insignias. Las insignias de color personalizadas
+   NO se tocan: llevan su fondo de color con el icono negro y
+   se leen bien sobre el panel oscuro; cambiarles el fondo las estropearía.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Cada versión es una tarjeta un tono por encima del diálogo (como una tarjeta
+   dentro de un panel en CineLog) y se ilumina con el borde dorado al pasar. */
+[data-ui="version"] {
+  background-color: var(--cl-surface-2);
+  border-color: var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  transition: border-color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="version"]:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--cl-brand) 20%, transparent);
+}
+/* La que está sonando: borde izquierdo dorado */
+[data-ui="version"]:has([data-ui="version-playing"]) {
+  border-inline-start: 3px solid var(--cl-brand);
+}
+[data-ui="version-playing"] {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand); /* sobre dorado, el texto blanco no se lee */
+  font-weight: 600;
+}
+
+/* Botón de reproducir: círculo que se vuelve dorado al pasar */
+[data-ui="version-play-icon"] {
+  color: var(--cl-text);
+  transition: background-color var(--cl-dur) var(--cl-ease-out), color var(--cl-dur) var(--cl-ease-out);
+}
+[data-ui="version"]:is(:hover, :focus-within) [data-ui="version-play-icon"] {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand);
+}
+
+/* Botones de arriba («Details», actualizar): contorno fino estándar */
+[data-ui="versions-action"] {
+  border-color: var(--cl-line);
+}
+[data-ui="version-description"] {
+  color: var(--cl-text-muted);
+}
+
+/* >>>>> 75-reproductor.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   75 · REPRODUCTOR, MINI-REPRODUCTOR Y WATCH PARTY
+   SIN COMPROBAR EN PANTALLA: para no iniciar una reproducción real (que
+   escribiría el progreso en tu cuenta) estas reglas solo se han escrito a
+   partir de los nombres estables del manual, no mirando el reproductor.
+   Son pocas y conservadoras. Lo demás (barra de progreso, volumen, controles,
+   subtítulos) hereda el dorado por --brand y no necesita regla.
+   El grano de película no se pinta nunca sobre el vídeo (html.playing, en 10-base).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───── Menú del reproductor (velocidad, audio, subtítulos…) ──────────────── */
+[data-ui="player-menu"] {
+  background-color: var(--cl-surface-2);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+[data-ui="player-menu-item"] {
+  border-radius: var(--cl-radius-md);
+}
+[data-ui="player-menu-item"]:is([aria-checked="true"], [data-state="checked"], [aria-current="true"]) {
+  background-color: var(--cl-brand-tint);
+  color: var(--cl-brand);
+}
+
+/* ───── Tarjetas sobre el vídeo: «Siguiente episodio» y «¿Sigues viendo?» ────
+   Fondo --cl-surface-2 al 94 % para que se lea sobre cualquier imagen. El botón
+   principal es el blanco de fábrica y pasa a dorado por la regla de 99. */
+[data-ui="next-episode-card"],
+[data-ui="still-watching"] {
+  background-color: color-mix(in srgb, var(--cl-surface-2) 94%, transparent);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+
+/* ───── Mini-reproductor flotante ─────────────────────────────────────────────
+   Radio 12, borde fino y sombra media. Fondo --cl-surface en lugar del casi
+   negro de fábrica. (Se mantiene por debajo del grano: el grano va a z-index 30
+   y el mini-reproductor a 40.) */
+[data-ui="mini-player"] {
+  background-color: var(--cl-surface);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-lg);
+  box-shadow: var(--cl-shadow-md);
+}
+
+/* ───── Watch party ──────────────────────────────────────────────────────────
+   El contador de mensajes sin leer es dorado con texto blanco de fábrica
+   (1,63:1): se pasa a #08080f. */
+[data-ui="party-unread"] {
+  color: var(--cl-on-brand);
+}
+
+/* >>>>> 80-avisos.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   80 · AVISOS (toasts) Y BANDAS DE INFORMACIÓN
+   Los avisos emergentes de AIOStreams usan la librería «sonner», que lee su
+   color de unas variables (--normal-bg…). Se cambian esas variables y, por si
+   AIOStreams pusiera colores propios en cada aviso, también el aviso mismo.
+   «html:root» sube la especificidad por encima del tema oscuro de sonner.
+   SIN COMPROBAR EN PANTALLA: no he provocado ningún aviso real.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html:root [data-sonner-toaster] {
+  --normal-bg: var(--cl-surface-2);
+  --normal-border: var(--cl-line);
+  --normal-text: var(--cl-text);
+  --success-bg: var(--cl-surface-2);
+  --success-border: color-mix(in srgb, var(--cl-success) 40%, transparent);
+  --success-text: var(--cl-text);
+  --error-bg: var(--cl-surface-2);
+  --error-border: color-mix(in srgb, var(--cl-danger) 40%, transparent);
+  --error-text: var(--cl-text);
+  --border-radius: var(--cl-radius-md);
+}
+html:root [data-sonner-toast] {
+  font-family: var(--cl-font-body);
+  box-shadow: var(--cl-shadow-sm);
+}
+/* Éxito y error: borde verde / rojo al 40 %. Sonner solo usa --success-border
+   con su modo «colores ricos»; aquí se pone el borde directamente. */
+html:root [data-sonner-toast][data-type="success"] {
+  border-color: color-mix(in srgb, var(--cl-success) 40%, transparent);
+}
+html:root [data-sonner-toast][data-type="error"] {
+  border-color: color-mix(in srgb, var(--cl-danger) 40%, transparent);
+}
+
+/* Aviso de «hay una versión nueva» */
+[data-ui="update-toast"] {
+  background-color: var(--cl-surface-2);
+  border: 1px solid var(--cl-line);
+  border-radius: var(--cl-radius-md);
+  box-shadow: var(--cl-shadow-sm);
+}
+
+/* >>>>> 85-acceso.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   85 · PANTALLAS DE ACCESO (antes de iniciar sesión)
+   Entrar con usuario y contraseña, elegir usuario, Quick Connect, elegir
+   servidor y «servidor inaccesible». Solo se ven si este CSS llega por el CSS
+   DEL SERVIDOR (Dashboard → Branding → «App custom CSS»): el CSS de cada cuenta
+   no se carga hasta haber entrado.
+   Nada de esto estaba probado en una pantalla de acceso REAL cuando se escribió:
+   las reglas salen del código de AIOStreams (nombres [data-ui] y clases que usa)
+   y se probaron sobre una copia del mismo marcado.
+   «html:root» sube la especificidad (0,2,1) por encima de las utilidades que
+   AIOStreams pone en esos mismos elementos (bg-gray-950/80, border-white/10…).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Fondo de la pantalla: en AIOStreams, un resplandor índigo arriba; en CineLog,
+   uno dorado al 6 %. */
+html:root [data-page="sign-in"] {
+  background-image: radial-gradient(ellipse at top, rgba(232, 200, 106, 0.06), transparent 60%);
+}
+
+/* La tarjeta: superficie de CineLog, radio 16, borde dorado al 12 % y sombra
+   grande (es lo único que flota en esa pantalla). */
+html:root [data-ui="auth-card"] {
+  background-color: var(--cl-surface);
+  border-color: color-mix(in srgb, var(--cl-brand) 12%, transparent);
+  border-radius: var(--cl-radius-xl);
+  box-shadow: var(--cl-shadow-lg);
+}
+
+/* Títulos de estas pantallas («Sign in», «¿Quién eres?», «Servidores») en
+   Playfair, como los demás titulares. El de «¿Quién eres?» no lleva data-ui,
+   por eso se apunta a h1 dentro de la pantalla. */
+html:root [data-page="sign-in"] h1 {
+  font-family: var(--cl-font-display);
+  font-weight: 700;
+}
+
+/* Elegir usuario: el anillo que sale al pasar por encima era blanco puro. */
+html:root [data-ui="user-picker-user"]:is(:hover, :focus-visible) [data-focus-frame] > * {
+  --tw-ring-color: var(--cl-brand);
+}
+
+/* Botones de «Cambiar de servidor» y similares: píldora oscura de contorno fino */
+html:root [data-ui="sign-in-links"] .UI-Button__root {
+  border: 1px solid var(--cl-line);
+}
+
+/* >>>>> 99-red-de-seguridad.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   99 · RED DE SEGURIDAD (FRÁGIL — lee esto antes de tocarla)
+   Los botones genéricos, las etiquetas de color y alguna pieza más no tienen un
+   data-ui estable: solo clases de Tailwind (bg-brand-500, bg-white,
+   text-indigo-300…). Estas reglas apuntan a esas clases por su nombre exacto.
+   Si una actualización de AIOStreams las cambia, la regla DEJA DE ACTUAR y vuelve
+   el aspecto de fábrica (feo, pero nada se rompe).
+   Tras cada actualización de AIOStreams, comprobar tres cosas:
+     1) un botón primario de Ajustes («Apply CSS»): ¿texto oscuro sobre dorado?
+     2) el botón «Create» de Playlists: ¿dorado y no blanco?
+     3) una etiqueta «primary» (p. ej. las de Dashboard): ¿dorada y no índigo?
+   Si alguna falla, revisar los nombres de clase de abajo.
+   Este bloque es opcional: se puede borrar entero sin romper el resto.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 1 · Dorado con texto blanco de fábrica (1,63:1) → texto #08080f (12,26:1).
+   Se excluyen los fondos con transparencia (bg-brand-500/30: el avatar). */
+[class*="bg-brand-500"][class*="text-white"]:not([class*="bg-brand-500/"]) {
+  color: var(--cl-on-brand);
+}
+
+/* 2 · El botón de acción de AIOStreams («intent white»: blanco puro con texto
+   negro, p. ej. «Create», «Enter a code») pasa a dorado: una sola acción
+   principal de color, y el #ffffff suelto no es un color de CineLog.
+   Se pide la clase exacta (~=), no un trozo: «bg-white/10» no cuenta. */
+.UI-Button__root[class~="bg-white"][class~="text-[#000]"] {
+  background-color: var(--cl-brand);
+  color: var(--cl-on-brand);
+}
+.UI-Button__root[class~="bg-white"][class~="text-[#000]"]:is(:hover, :active) {
+  background-color: var(--cl-brand-strong);
+}
+
+/* 3 · Etiquetas «primary» de AIOStreams: índigo fijo (no sigue el acento) →
+   dorado tenue (la «solid», dorado con texto oscuro). */
+.UI-Badge__root[class~="text-indigo-300"] {
+  color: var(--cl-brand);
+  background-color: var(--cl-brand-tint);
+  border-color: color-mix(in srgb, var(--cl-brand) 40%, transparent);
+}
+.UI-Badge__root[class~="bg-indigo-500"] {
+  color: var(--cl-on-brand);
+  background-color: var(--cl-brand);
+}
