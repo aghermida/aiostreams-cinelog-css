@@ -360,7 +360,8 @@ html:root :is([data-ui="sidebar"], [data-ui="touch-rail"], [data-ui="tv-rail"]) 
    22 · PÁGINAS Y BOTONES QUE SE OCULTAN
    Decisión de diseño (15/12/2026): CineLog tiene pocas entradas de navegación y
    cada pantalla responde a una sola intención. Se ocultan «Activity»,
-   «Playlists» y «Watch together» (nombres de página: activity, playlists, party).
+   «Playlists» y «Watch together» (nombres de página: activity, playlists, party),
+   y con Playlists oculto, el botón de añadir un título a una lista.
    Solo se OCULTAN: AIOStreams no tiene ajuste para quitarlas, las páginas siguen
    existiendo y se abren escribiendo su dirección. Para recuperar una, borrar su
    nombre de las listas de abajo.
@@ -384,15 +385,18 @@ html:root [data-ui="media-row"][data-row="resume"] [data-ui="media-row-action"] 
   display: none;
 }
 
-/* Botones «Watch together»: el de la ficha de un título (visto en pantalla) y el
-   del reproductor (SIN COMPROBAR EN PANTALLA: no se ha iniciado ninguna
-   reproducción; la regla sale del nombre de la referencia). */
-html:root :is([data-ui="item-action"], [data-ui="player-button"])[data-name="party"] {
+/* Botones «Watch together» (party) y «añadir a una lista» (add-to-playlist):
+   - en la ficha de un título en el ordenador (item-action): visto en pantalla;
+   - en la ficha en el móvil (item-quick-action, la fila bajo «Play», e
+     item-more-action, la lista de «More»): SIN COMPROBAR EN PANTALLA, los
+     nombres salen de la referencia. En el móvil la fila enseña las tres
+     primeras acciones que el título ofrece; al quitar una queda una menos, sin
+     que entre otra en su lugar;
+   - en el reproductor (player-button, solo party): SIN COMPROBAR EN PANTALLA,
+     no se ha iniciado ninguna reproducción. */
+html:root :is([data-ui="item-action"], [data-ui="item-quick-action"], [data-ui="item-more-action"], [data-ui="player-button"]):is([data-name="party"], [data-name="add-to-playlist"]) {
   display: none;
 }
-
-/* NO se oculta «add-to-playlist» (el botón de añadir a una lista, en la ficha):
-   quitarlo es una decisión aparte. */
 
 /* >>>>> 25-menus.css <<<<< */
 /* ═══════════════════════════════════════════════════════════════════════════
