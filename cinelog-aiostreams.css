@@ -1,6 +1,6 @@
 /* cinelog-aiostreams.css — AIOStreams con la identidad de CineLog.
    Archivo único montado a partir de varias zonas (cada una empieza en una línea «>>>>> NN-nombre.css <<<<<»).
-   Zonas: 00-tokens · 10-base · 20-nav · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 80-avisos · 85-acceso · 99-red-de-seguridad
+   Zonas: 00-tokens · 10-base · 20-nav · 22-ocultar · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 80-avisos · 85-acceso · 99-red-de-seguridad
    Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639). Tras cada actualización
    de AIOStreams, comprobar que los nombres que usa este CSS siguen existiendo.
    Quitarlo: borrar la línea @import del cuadro de CSS personalizado, o abrir
@@ -327,6 +327,45 @@ html:root :is([data-ui="sidebar"], [data-ui="touch-rail"], [data-ui="tv-rail"]) 
     min-width: var(--cl-control-h);
   }
 }
+
+/* >>>>> 22-ocultar.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   22 · PÁGINAS Y BOTONES QUE SE OCULTAN
+   Decisión de diseño (15/12/2026): CineLog tiene pocas entradas de navegación y
+   cada pantalla responde a una sola intención. Se ocultan «Activity»,
+   «Playlists» y «Watch together» (nombres de página: activity, playlists, party).
+   Solo se OCULTAN: AIOStreams no tiene ajuste para quitarlas, las páginas siguen
+   existiendo y se abren escribiendo su dirección. Para recuperar una, borrar su
+   nombre de las listas de abajo.
+   «html:root» más dos atributos (0,3,1) gana a las utilidades de Tailwind de esos
+   elementos sin usar !important.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Entradas de navegación, en cada sitio donde AIOStreams las pone:
+   barra superior, raíl y menú de esquina (nav-item), barra inferior del móvil
+   (mobile-nav-item), menú de la foto en el ordenador (top-menu-page), menú «You»
+   del móvil (account-menu-page), raíl táctil (rail-item) y barra lateral. */
+html:root :is([data-ui="nav-item"], [data-ui="mobile-nav-item"], [data-ui="top-menu-page"], [data-ui="account-menu-page"], [data-ui="rail-item"]):is([data-name="activity"], [data-name="playlists"], [data-name="party"]),
+html:root .UI-VerticalMenu__item:is([data-name="activity"], [data-name="playlists"], [data-name="party"]) {
+  display: none;
+}
+
+/* Botón «Activity» junto al título de «Continue watching» (en el ordenador
+   AIOStreams ya no lo pinta; se oculta por si aparece en otros anchos). El
+   botón «Calendar» de «Upcoming» se queda. La fila se reconoce por data-row. */
+html:root [data-ui="media-row"][data-row="resume"] [data-ui="media-row-action"] {
+  display: none;
+}
+
+/* Botones «Watch together»: el de la ficha de un título (visto en pantalla) y el
+   del reproductor (SIN COMPROBAR EN PANTALLA: no se ha iniciado ninguna
+   reproducción; la regla sale del nombre de la referencia). */
+html:root :is([data-ui="item-action"], [data-ui="player-button"])[data-name="party"] {
+  display: none;
+}
+
+/* NO se oculta «add-to-playlist» (el botón de añadir a una lista, en la ficha):
+   quitarlo es una decisión aparte. */
 
 /* >>>>> 25-menus.css <<<<< */
 /* ═══════════════════════════════════════════════════════════════════════════
