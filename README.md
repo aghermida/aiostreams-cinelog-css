@@ -18,7 +18,7 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 
 ## Insignias de las versiones (pack completo, opcional)
 
-El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Las 60 insignias de texto (idiomas, ediciones, codificador, calidad, resolución, vídeo, audio y canales) están dibujadas de nuevo con la letra DM Sans, sin iconos, en el negro de CineLog sobre un relleno liso con esquinas de 4 px. Los colores ya vienen dentro del pack: la escala de calidad es azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. En los idiomas, ESPAÑOL va en dorado y LATINO, MULTI y ENGLISH en crema, lavanda y gris. Los 30 logos de marca (los servicios de streaming, TorBox, RD, IMAX, Dolby y DTS) se quedan como son. Es independiente del CSS: funciona sin él.
+El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Las 60 insignias de texto (idiomas, ediciones, codificador, calidad, resolución, vídeo, audio y canales) están dibujadas de nuevo con la letra DM Sans, sin iconos, en el negro de CineLog sobre un relleno liso con esquinas de 4 px. Los colores ya vienen dentro del pack: la escala de calidad es azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. En los idiomas, ESPAÑOL va en dorado, ENGLISH en azul, MULTI en verde y LATINO en rojo. Los 30 logos de marca (los servicios de streaming, TorBox, RD, IMAX, Dolby y DTS) se quedan como son. Es independiente del CSS: funciona sin él.
 
 1. En AIOStreams: **Badges → Packs**, pega esta dirección y pulsa **Add**:
 
@@ -28,7 +28,7 @@ El pack con las 90 insignias de la lista de versiones: servicio, idioma, edicion
 
 2. Tus propias insignias van **antes** que las de un pack, y las que comparten grupo son alternativas: solo sale la primera que encaje. Para ver este pack, borra las que tengas en **Your badges**.
 
-Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los logos son de sus autores (los packs de la comunidad de Xperience y la marca de cada servicio); aquí hay una copia solo para este uso. El texto de las demás es de este proyecto, dibujado con DM Sans (licencia SIL Open Font License). El texto negro tiene al menos 5,8:1 de contraste sobre cada relleno de idioma.
+Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los logos son de sus autores (los packs de la comunidad de Xperience y la marca de cada servicio); aquí hay una copia solo para este uso. El texto de las demás es de este proyecto, dibujado con DM Sans (licencia SIL Open Font License). El texto negro tiene al menos 5,2:1 de contraste sobre cada relleno de idioma.
 
 ## Quitarlo
 
