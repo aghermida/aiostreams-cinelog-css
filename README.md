@@ -18,7 +18,7 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 
 ## Insignias de las versiones (pack completo, opcional)
 
-El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Los idiomas son ESPAÑOL (amarillo con borde rojo), LATINO (verde), MULTI (violeta) y ENGLISH (azul); cada uno es un relleno de color con el texto encima como imagen, así miden lo mismo que el resto. Es independiente del CSS: funciona sin él, y el CSS repinta solo las de calidad (ver Notas).
+El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Las 60 insignias de texto (idiomas, ediciones, codificador, calidad, resolución, vídeo, audio y canales) están dibujadas de nuevo con la letra DM Sans, sin iconos, en el negro de CineLog sobre un relleno liso con esquinas de 4 px. Los colores ya vienen dentro del pack: la escala de calidad es azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. En los idiomas, ESPAÑOL va en dorado y LATINO, MULTI y ENGLISH en crema, lavanda y gris. Los 30 logos de marca (los servicios de streaming, TorBox, RD, IMAX, Dolby y DTS) se quedan como son. Es independiente del CSS: funciona sin él.
 
 1. En AIOStreams: **Badges → Packs**, pega esta dirección y pulsa **Add**:
 
@@ -28,7 +28,7 @@ El pack con las 90 insignias de la lista de versiones: servicio, idioma, edicion
 
 2. Tus propias insignias van **antes** que las de un pack, y las que comparten grupo son alternativas: solo sale la primera que encaje. Para ver este pack, borra las que tengas en **Your badges**.
 
-Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los dibujos son de sus autores (los packs de la comunidad de Xperience y el logo de cada servicio); aquí hay una copia solo para este uso. El texto de LATINO (negro sobre verde) tiene un contraste bajo, de 2,9:1.
+Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los logos son de sus autores (los packs de la comunidad de Xperience y la marca de cada servicio); aquí hay una copia solo para este uso. El texto de las demás es de este proyecto, dibujado con DM Sans (licencia SIL Open Font License). El texto negro tiene al menos 5,8:1 de contraste sobre cada relleno de idioma.
 
 ## Quitarlo
 
@@ -45,4 +45,4 @@ Lo único que he visto del reproductor con vídeo es el estilo «Youtube Player�
 - jsDelivr guarda copias de lo que sirve: su red las renueva cada 12 horas y el navegador puede conservar la suya hasta 7 días (cabeceras `s-maxage=43200` y `max-age=604800`). Un cambio nuevo puede tardar en verse. Para forzarlo en la red de jsDelivr, abre `https://purge.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/cinelog-aiostreams.css`; para saltarte la copia del navegador, recarga con Ctrl+Mayús+R.
 - La dirección directa de GitHub (`raw.githubusercontent.com`) no sirve para `@import`: contesta como texto plano y el navegador se niega a aplicarlo como CSS.
 - Tras actualizar AIOStreams conviene revisar que los nombres que usa este CSS siguen existiendo.
-- Las insignias de color de la lista de versiones (resolución, fuente, audio…) se repintan con una paleta única de cinco colores: azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. El CSS reconoce cada insignia por el color con el que viene; las que traen otro color, y las que son una imagen con su color dentro (idiomas, plataformas, servicio), se quedan como están. Solo comprobado en escritorio, con una película.
+- Las insignias de color de la lista de versiones (resolución, fuente, audio…) se repintan con una paleta única de cinco colores: azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. El CSS reconoce cada insignia por el color con el que viene; las que traen otro color, y las que son una imagen con su color dentro (plataformas, servicio), se quedan como están. Con el pack de arriba no hace falta: ya trae esos mismos colores; sirve para quien use otro pack. Solo comprobado en escritorio, con una película.
