@@ -1,6 +1,6 @@
 /* cinelog-aiostreams.css — AIOStreams con la identidad de CineLog.
    Archivo único montado a partir de varias zonas (cada una empieza en una línea «>>>>> NN-nombre.css <<<<<»).
-   Zonas: 00-tokens · 10-base · 20-nav · 22-ocultar · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 76-reproductor-youtube · 80-avisos · 85-acceso · 99-red-de-seguridad
+   Zonas: 00-tokens · 10-base · 20-nav · 22-ocultar · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 72-insignias · 75-reproductor · 76-reproductor-youtube · 80-avisos · 85-acceso · 99-red-de-seguridad
    Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639). Tras cada actualización
    de AIOStreams, comprobar que los nombres que usa este CSS siguen existiendo.
    Quitarlo: borrar la línea @import del cuadro de CSS personalizado, o abrir
@@ -787,9 +787,9 @@ html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui=
 /* >>>>> 70-versiones.css <<<<< */
 /* ═══════════════════════════════════════════════════════════════════════════
    70 · VERSIONES (el diálogo que sale al pulsar Play)
-   La lista de enlaces con sus insignias. Las insignias de color personalizadas
-   NO se tocan: llevan su fondo de color con el icono negro y
-   se leen bien sobre el panel oscuro; cambiarles el fondo las estropearía.
+   La lista de enlaces con sus insignias. Las insignias de color de cada versión
+   (resolución, fuente, audio…) se retocan en la zona 72; las que son una imagen
+   con su color propio (idiomas, plataformas, servicio) no se tocan.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* Cada versión es una tarjeta un tono por encima del diálogo (como una tarjeta
@@ -829,6 +829,108 @@ html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui=
 }
 [data-ui="version-description"] {
   color: var(--cl-text-muted);
+}
+
+/* >>>>> 72-insignias.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   72 · INSIGNIAS DE LAS VERSIONES (la fila de etiquetas bajo cada versión)
+   Las insignias son una escala de calidad por colores: azul = lo mejor, luego
+   verde, amarillo, naranja y rojo = lo peor. Cada una lleva su color escrito en
+   la propia etiqueta (atributo style) y es ese color el que se lee aquí: esta
+   zona solo cambia el TONO de cada uno por el de CineLog; no cambia qué insignia
+   es de qué color ni toca el pack. Un color que no esté en esta lista (por
+   ejemplo uno nuevo que se ponga en el pack) se queda tal cual.
+
+   Qué cambia, y por qué:
+   · Una sola paleta de cinco. El pack mezclaba dos casi iguales (azul #2563EB y
+     #176BE8, verde #16A34A y #2EB853, naranja #F97316 y #FF7300, rojo #DC2626 y
+     #E64141) y en una misma fila se veían dos verdes o dos naranjas.
+   · Mejor equilibrio. Con el dibujo negro encima, el azul («lo mejor») era el
+     relleno más oscuro (contraste 4,06) y el rojo el siguiente (4,35). Ahora
+     todos pasan de 5,5 (rojo 5,5; verde 7,6; naranja 8,5; azul 9,2). El amarillo
+     sigue siendo el más claro (13), como es natural en ese color.
+   · Los colores salen de los que CineLog ya usa: el azul del PMDB, el verde de
+     éxito y el rojo de error; naranja y amarillo son nuevos. El amarillo
+     es más limón que el dorado de marca a propósito: a
+     simple vista se confundían (distancia de color 12; con este, 20).
+   · El dorado de «especial» (#FFD500: SEADEX, AV1, IMAX Enhanced, 7.1) pasa al
+     dorado de marca, y el celeste de las etiquetas informativas (HYBRID, REPACK,
+     CRITERION…) a gris lavanda, para que el azul signifique una sola cosa.
+   · Esquinas de 4 px (--cl-radius-sm), como las etiquetas de CineLog.
+
+   NO se toca: las insignias que son una imagen con su color dentro (idiomas,
+   plataformas de streaming, servicio y «sin caché»): el CSS no puede recolorear
+   una imagen. La del color de fondo transparente queda como estaba.
+   Comprobado en pantalla con una película (15 versiones, 108 insignias).
+   SIN VER: el móvil y cualquier otro sitio donde pueda salir esta insignia.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --cl-q-azul: #6ab3e8;
+  --cl-q-verde: #4caf50;
+  --cl-q-amarillo: #d9d24a;
+  --cl-q-naranja: #e8904f;
+  --cl-q-rojo: #e05252;
+  --cl-q-especial: var(--cl-brand);
+  --cl-q-neutro: var(--cl-text-muted);
+}
+
+html:root [data-ui="version-badge"] {
+  border-radius: var(--cl-radius-sm);
+}
+
+/* Azul: lo mejor (4K, Remux, DV, DTS-HD MA, HEVC…) */
+html:root [data-ui="version-badge"]:is(
+  [style*="background-color: rgb(37, 99, 235)"],
+  [style*="background-color: rgb(23, 107, 232)"]
+) {
+  background-color: var(--cl-q-azul) !important;
+  border-color: var(--cl-q-azul) !important;
+}
+
+/* Verde */
+html:root [data-ui="version-badge"]:is(
+  [style*="background-color: rgb(22, 163, 74)"],
+  [style*="background-color: rgb(46, 184, 83)"]
+) {
+  background-color: var(--cl-q-verde) !important;
+  border-color: var(--cl-q-verde) !important;
+}
+
+/* Amarillo */
+html:root [data-ui="version-badge"][style*="background-color: rgb(234, 179, 8)"] {
+  background-color: var(--cl-q-amarillo) !important;
+  border-color: var(--cl-q-amarillo) !important;
+}
+
+/* Naranja */
+html:root [data-ui="version-badge"]:is(
+  [style*="background-color: rgb(249, 115, 22)"],
+  [style*="background-color: rgb(255, 115, 0)"]
+) {
+  background-color: var(--cl-q-naranja) !important;
+  border-color: var(--cl-q-naranja) !important;
+}
+
+/* Rojo: lo peor (CAM, TS, SDR, AAC…) y «sin caché» */
+html:root [data-ui="version-badge"]:is(
+  [style*="background-color: rgb(220, 38, 38)"],
+  [style*="background-color: rgb(230, 65, 65)"]
+) {
+  background-color: var(--cl-q-rojo) !important;
+  border-color: var(--cl-q-rojo) !important;
+}
+
+/* Especial (SEADEX, AV1, IMAX Enhanced, 7.1): el dorado de marca */
+html:root [data-ui="version-badge"][style*="background-color: rgb(255, 213, 0)"] {
+  background-color: var(--cl-q-especial) !important;
+  border-color: var(--cl-q-especial) !important;
+}
+
+/* Informativas (HYBRID, REPACK, CRITERION…): neutras, fuera de la escala */
+html:root [data-ui="version-badge"][style*="background-color: rgb(187, 222, 251)"] {
+  background-color: var(--cl-q-neutro) !important;
+  border-color: var(--cl-q-neutro) !important;
 }
 
 /* >>>>> 75-reproductor.css <<<<< */
