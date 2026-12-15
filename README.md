@@ -16,19 +16,19 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 3. Recomendado, en la misma pestaña Theme: **Accent** `#e8c86a`, **Background** `#08080f` y quitar las etiquetas de **Background from artwork**. El CSS no puede cambiar los ajustes de la cuenta, solo lo que se pinta.
 4. Opcional, el reproductor: este CSS lleva un toque de color y de letra para el estilo «Youtube Player» de la comunidad de AIOStreams (versión 1.5.4, de otra persona; **no está incluido aquí**). Para verlo igual que en el diseño, enciéndelo aparte en la misma pestaña, en **CSS from the community or an address** → «Youtube Player». Sin él, el reproductor sigue siendo el de fábrica y solo cambian el color del progreso, la bolita, el volumen, el círculo de carga y el título; así no está probado.
 
-## Insignias de idioma (opcional)
+## Insignias de las versiones (pack completo, opcional)
 
-Un pack aparte, de cuatro insignias: ESPAÑOL (amarillo con borde rojo), LATINO (verde), MULTI (violeta) y ENGLISH (azul). Cada una es un relleno de color con el texto encima como imagen, así miden lo mismo que el resto de insignias. Es independiente del CSS: funciona sin él, y el CSS no las repinta.
+El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Los idiomas son ESPAÑOL (amarillo con borde rojo), LATINO (verde), MULTI (violeta) y ENGLISH (azul); cada uno es un relleno de color con el texto encima como imagen, así miden lo mismo que el resto. Es independiente del CSS: funciona sin él, y el CSS repinta solo las de calidad (ver Notas).
 
 1. En AIOStreams: **Badges → Packs**, pega esta dirección y pulsa **Add**:
 
    ```
-   https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/badges/idiomas.json
+   https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/badges/cinelog.json
    ```
 
-2. Tus propias insignias van **antes** que las de un pack, y las que comparten grupo son alternativas: solo sale la primera que encaje. Si ya tienes insignias de idioma en **Your badges**, bórralas para que se vean estas.
+2. Tus propias insignias van **antes** que las de un pack, y las que comparten grupo son alternativas: solo sale la primera que encaje. Para ver este pack, borra las que tengas en **Your badges**.
 
-Las imágenes de texto están en `badges/img/`. El texto de LATINO (negro sobre verde) tiene un contraste bajo, de 2,9:1.
+Los dibujos son de sus autores (los packs de la comunidad de Xperience y el logo de cada servicio): aquí solo se enlazan desde donde ellos los publican, así que si alguno desaparece de allí esa insignia se queda sin imagen. Solo ocho están en `badges/img/`: los cuatro idiomas, TorBox, UNCACHED, 1080p y 720p. El texto de LATINO (negro sobre verde) tiene un contraste bajo, de 2,9:1.
 
 ## Quitarlo
 
