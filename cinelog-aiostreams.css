@@ -1,6 +1,6 @@
 /* cinelog-aiostreams.css — AIOStreams con la identidad de CineLog.
    Archivo único montado a partir de varias zonas (cada una empieza en una línea «>>>>> NN-nombre.css <<<<<»).
-   Zonas: 00-tokens · 10-base · 20-nav · 22-ocultar · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 80-avisos · 85-acceso · 99-red-de-seguridad
+   Zonas: 00-tokens · 10-base · 20-nav · 22-ocultar · 25-menus · 30-inicio · 40-tarjetas · 50-ficha · 60-controles · 65-pantallas · 70-versiones · 75-reproductor · 76-reproductor-youtube · 80-avisos · 85-acceso · 99-red-de-seguridad
    Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639). Tras cada actualización
    de AIOStreams, comprobar que los nombres que usa este CSS siguen existiendo.
    Quitarlo: borrar la línea @import del cuadro de CSS personalizado, o abrir
@@ -834,9 +834,13 @@ html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui=
 /* >>>>> 75-reproductor.css <<<<< */
 /* ═══════════════════════════════════════════════════════════════════════════
    75 · REPRODUCTOR, MINI-REPRODUCTOR Y WATCH PARTY
-   SIN COMPROBAR EN PANTALLA: para no iniciar una reproducción real (que
-   escribiría el progreso en tu cuenta) estas reglas solo se han escrito a
-   partir de los nombres estables del manual, no mirando el reproductor.
+   Estas reglas se escribieron sin ver el reproductor (para no iniciar una
+   reproducción real, que escribe el progreso en la cuenta) y siguen SIN
+   COMPROBAR en pantalla: menú de velocidad/audio/subtítulos con el aspecto de
+   fábrica, tarjetas «Siguiente episodio» y «¿Sigues viendo?», mini-reproductor
+   y Watch party. El reproductor en sí (controles, barra, menú del engranaje) se
+   vio el 15/12/2026 con el estilo «YouTube» de la comunidad: ver la zona 76,
+   que va después y manda sobre esta.
    Son pocas y conservadoras. Lo demás (barra de progreso, volumen, controles,
    subtítulos) hereda el dorado por --brand y no necesita regla.
    El grano de película no se pinta nunca sobre el vídeo (html.playing, en 10-base).
@@ -884,6 +888,96 @@ html:root :is([data-ui="pill-tab"], [data-ui="versions-quick-filter"], [data-ui=
    (1,63:1): se pasa a #08080f. */
 [data-ui="party-unread"] {
   color: var(--cl-on-brand);
+}
+
+/* >>>>> 76-reproductor-youtube.css <<<<< */
+/* ═══════════════════════════════════════════════════════════════════════════
+   76 · REPRODUCTOR · TOQUE CINELOG SOBRE EL ESTILO «YOUTUBE» DE LA COMUNIDAD
+   El aspecto del reproductor (botones redondos de cristal, cápsula de controles,
+   barra de progreso que engorda, menú de engranaje) es el estilo «Youtube
+   Player» de la comunidad de AIOStreams (versión 1.5.4, de otra persona; no se
+   copia aquí). Esta zona solo le cambia el color y
+   la letra a los de CineLog: dorado en el progreso, la bolita, el volumen y el
+   círculo de carga; menús con las superficies de CineLog; DM Sans en los textos
+   y Playfair en el título.
+
+   Este archivo NO trae ese estilo: para ver el reproductor como en las capturas
+   hay que cargarlo aparte (Settings → Theme → «CSS from the community or an
+   address», «Youtube Player»). Sin él, las reglas de color y de letra de esta zona
+   se aplican igualmente sobre el reproductor de fábrica, pero así NO se han
+   probado.
+
+   Dos maneras de cambiar sus colores sin pelear con sus !important:
+   · sus colores salen de variables (--yt-*, --sg-*, --ch-*) definidas en :root
+     (0,1,0); «html:root» (0,1,1) las redefine sin !important;
+   · lo que tiene el blanco escrito a mano se repite aquí con !important y más
+     especificidad.
+
+   Visto en pantalla (15/12/2026, película con la barra sin capítulos): botones,
+   cápsula, barra y bolita en dorado, tiempo en DM Sans, título en Playfair,
+   menú del engranaje y el icono grande de play/pausa en dorado.
+   SIN VER: el círculo de carga, el elemento marcado dentro de un menú de
+   velocidad o estadísticas, el volumen al arrastrarlo, y una película CON
+   capítulos (su barra usa otras reglas del estilo con el blanco escrito a mano
+   y más específicas: puede quedarse en blanco al pasar el ratón).
+   Usa funciones nuevas de Chrome y Edge (anclajes CSS); en otros navegadores el
+   estilo de YouTube puede verse más simple.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+
+
+html:root {
+  /* Texto y cristal */
+  --yt-font: var(--cl-font-body);
+  --yt-glass: rgba(17, 17, 32, 0.72);
+  --yt-menu: rgba(26, 26, 46, 0.94);
+  --yt-hover: rgba(232, 200, 106, 0.14);
+  --yt-secondary: var(--cl-text-muted);
+  /* Barra: lo cargado (gris lavanda), lo que se ve al pasar el ratón y los tramos
+     marcados (intro, créditos) en dorado */
+  --yt-buffer-color: var(--cl-text-faint);
+  --yt-hover-progress: rgba(232, 200, 106, 0.35);
+  --yt-segment-color: var(--cl-brand-strong);
+  --yt-segment-tint: rgba(232, 200, 106, 0.42);
+  --yt-segment-buffer: var(--cl-brand-strong);
+  --yt-segment-hover: var(--cl-brand);
+  --yt-thumb-glow: rgba(232, 200, 106, 0.45);
+  --yt-thumb-glow-hover: rgba(232, 200, 106, 0.65);
+  /* Menú del engranaje */
+  --sg-bg: var(--cl-surface-2);
+  --sg-hover: var(--cl-surface-3);
+  /* Capítulos (películas que los traen) */
+  --ch-progress: var(--cl-brand);
+  --ch-hover-progress: rgba(232, 200, 106, 0.35);
+  /* Icono grande de play/pausa que aparece al pulsar: el mismo dibujo, en dorado */
+  --yt-flash-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23e8c86a' d='M11 3Q7 1 7 6V34Q7 39 11 37L38 23Q43 20 38 17Z'/%3E%3C/svg%3E");
+  --yt-flash-pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='8' y='2' width='9' height='36' rx='2.5' fill='%23e8c86a'/%3E%3Crect x='23' y='2' width='9' height='36' rx='2.5' fill='%23e8c86a'/%3E%3C/svg%3E");
+}
+
+/* Progreso (en el estilo de YouTube, un degradado blanco), bolita y volumen */
+html:root [data-ui="seek-bar"] [data-ui="seek-bar-progress"],
+html:root [data-ui="seek-bar"] [data-ui="seek-bar-thumb"],
+html:root [data-ui="volume"] :is([data-ui="volume-level"], [data-ui="volume-thumb"]) {
+  background: var(--cl-brand) !important;
+}
+
+/* Círculo de carga */
+html:root [data-ui="player-cover-bar"] {
+  border-top-color: var(--cl-brand) !important;
+  border-right-color: var(--cl-brand) !important;
+}
+
+/* Título abajo en el centro: Playfair en crema (el detalle, «T1 E2…», sigue en DM Sans) */
+html:root [data-ui="player-title"] [data-name="name"] {
+  font-family: var(--cl-font-display) !important;
+  color: var(--cl-text) !important;
+  font-weight: 700 !important;
+}
+
+/* Elemento marcado de un menú del reproductor */
+html:root [data-ui="player-menu"] [data-ui="player-menu-item"][data-selected]:not([data-selected="false"]) {
+  background: var(--cl-brand-tint) !important;
+  color: var(--cl-brand) !important;
 }
 
 /* >>>>> 80-avisos.css <<<<< */

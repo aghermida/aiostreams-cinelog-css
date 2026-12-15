@@ -14,6 +14,7 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 
 2. Pulsa **Apply CSS** y, antes de 15 segundos, **Keep** (si no, AIOStreams lo deshace solo).
 3. Recomendado, en la misma pestaña Theme: **Accent** `#e8c86a`, **Background** `#08080f` y quitar las etiquetas de **Background from artwork**. El CSS no puede cambiar los ajustes de la cuenta, solo lo que se pinta.
+4. Opcional, el reproductor: este CSS lleva un toque de color y de letra para el estilo «Youtube Player» de la comunidad de AIOStreams (versión 1.5.4, de otra persona; **no está incluido aquí**). Para verlo igual que en el diseño, enciéndelo aparte en la misma pestaña, en **CSS from the community or an address** → «Youtube Player». Sin él, el reproductor sigue siendo el de fábrica y solo cambian el color del progreso, la bolita, el volumen, el círculo de carga y el título; así no está probado.
 
 ## Quitarlo
 
@@ -22,7 +23,7 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 
 ## Qué no está comprobado
 
-No lo he visto en pantalla: el reproductor con vídeo, las tarjetas de siguiente episodio, el mini-reproductor, Watch party, la televisión en directo, las pantallas de inicio de sesión, la interfaz de TV, un móvil real y el aro de foco con teclado. Esas reglas están escritas a partir de los nombres estables de AIOStreams, no mirando la pantalla. Ningún texto sobre dorado baja de 4,5:1 de contraste según mis cálculos.
+Lo único que he visto del reproductor con vídeo es el estilo «Youtube Player» con este toque, en una película sin capítulos: barra, bolita, cápsula de controles, menú del engranaje y título. No lo he visto en pantalla: el círculo de carga, el elemento marcado de un menú, el volumen al arrastrarlo, una película con capítulos, el reproductor de fábrica sin ese estilo, las tarjetas de siguiente episodio, el mini-reproductor, Watch party, la televisión en directo, las pantallas de inicio de sesión, la interfaz de TV, un móvil real y el aro de foco con teclado. Esas reglas están escritas a partir de los nombres estables de AIOStreams, no mirando la pantalla. Ningún texto sobre dorado baja de 4,5:1 de contraste según mis cálculos.
 
 ## Notas
 
