@@ -27,5 +27,6 @@ No lo he visto en pantalla: el reproductor con vídeo, las tarjetas de siguiente
 ## Notas
 
 - Las tipografías se cargan desde Google Fonts; sin conexión a ellas, la app usa la letra del sistema.
-- jsDelivr guarda copias en caché de lo que sirve, así que un cambio nuevo puede tardar en verse.
+- jsDelivr guarda copias de lo que sirve: su red las renueva cada 12 horas y el navegador puede conservar la suya hasta 7 días (cabeceras `s-maxage=43200` y `max-age=604800`). Un cambio nuevo puede tardar en verse. Para forzarlo en la red de jsDelivr, abre `https://purge.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/cinelog-aiostreams.css`; para saltarte la copia del navegador, recarga con Ctrl+Mayús+R.
+- La dirección directa de GitHub (`raw.githubusercontent.com`) no sirve para `@import`: contesta como texto plano y el navegador se niega a aplicarlo como CSS.
 - Tras actualizar AIOStreams conviene revisar que los nombres que usa este CSS siguen existiendo.
