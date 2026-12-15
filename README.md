@@ -28,7 +28,7 @@ El pack con las 90 insignias de la lista de versiones: servicio, idioma, edicion
 
 2. Tus propias insignias van **antes** que las de un pack, y las que comparten grupo son alternativas: solo sale la primera que encaje. Para ver este pack, borra las que tengas en **Your badges**.
 
-Los dibujos son de sus autores (los packs de la comunidad de Xperience y el logo de cada servicio): aquí solo se enlazan desde donde ellos los publican, así que si alguno desaparece de allí esa insignia se queda sin imagen. Solo ocho están en `badges/img/`: los cuatro idiomas, TorBox, UNCACHED, 1080p y 720p. El texto de LATINO (negro sobre verde) tiene un contraste bajo, de 2,9:1.
+Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los dibujos son de sus autores (los packs de la comunidad de Xperience y el logo de cada servicio); aquí hay una copia solo para este uso. El texto de LATINO (negro sobre verde) tiene un contraste bajo, de 2,9:1.
 
 ## Quitarlo
 
