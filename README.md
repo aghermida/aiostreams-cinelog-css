@@ -30,6 +30,10 @@ El pack con las 90 insignias de la lista de versiones: servicio, idioma, edicion
 
 Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depende de ninguna otra web. Los logos son de sus autores (los packs de la comunidad de Xperience y la marca de cada servicio); aquí hay una copia solo para este uso. El texto de las demás es de este proyecto, dibujado con DM Sans (licencia SIL Open Font License). El texto negro tiene al menos 5,2:1 de contraste sobre cada relleno de idioma.
 
+## Filtros rápidos de idioma (opcional)
+
+Las pastillas de encima de la lista de versiones: **Español**, **Inglés**, **No reconocido** y **Español Uncached** (español que aún no está en caché), más dos de regalo, **Español Cached** y **Latino**. Se añaden pegando una dirección en **Quick filters → Import**. Qué hace cada una, cómo se probaron y sus límites están en [`quick-filters/README.md`](quick-filters/README.md).
+
 ## Quitarlo
 
 - Para una visita: añade `?safe` al final de la dirección.

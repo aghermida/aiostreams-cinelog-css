@@ -1,0 +1,35 @@
+{
+  "quickFilters": [
+    {
+      "name": "Español",
+      "query": "/^spanish$|(^|[^a-z])(castellano|espa[ñn]ol|esp[-_. ]?cast|es[-_]es|es[-_]en)($|[^a-z])|\\[(esp|[^\\]]*(spanish|espa[ñn]ol)[^\\]]*)\\]/",
+      "fields": [
+        "languages",
+        "filename",
+        "folderName"
+      ]
+    },
+    {
+      "name": "Inglés",
+      "query": "/^english$/",
+      "fields": [
+        "languages"
+      ]
+    },
+    {
+      "name": "No reconocido",
+      "query": "/^$|^unknown$/",
+      "fields": [
+        "languages"
+      ]
+    },
+    {
+      "name": "Español Uncached",
+      "query": "/^(?:📚library\\s*)?(?:\\[[a-z]{2,3}\\](?!\\s*⚡)|.*(?:⏳|sin cach[eé]|uncached|not ready)).*\\bspanish\\b/",
+      "fields": [
+        "name",
+        "languages"
+      ]
+    }
+  ]
+}
