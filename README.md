@@ -32,7 +32,7 @@ Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depe
 
 ## Filtros rápidos de idioma (opcional)
 
-Las pastillas de encima de la lista de versiones: **🇪🇸 Español**, **🇬🇧 Inglés**, **🌍 No reconocido** y **🇪🇸 Español UNCACHED** (español que aún no está en caché), más una de regalo, **Latino**. **🇪🇸 Español UNCACHED** busca la palabra `UNCACHED` en el nombre de la versión (igual que la insignia UNCACHED del pack), así que necesita que tu formateador la escriba. Se añaden pegando una dirección en **Quick filters → Import**. Qué hace cada una, cómo se probaron y sus límites están en [`quick-filters/README.md`](quick-filters/README.md).
+Las pastillas de encima de la lista de versiones: **Español**, **Inglés**, **No reconocido** y **Español Uncached** (español que aún no está en caché), más una de regalo, **Latino**. **Español Uncached** busca la palabra `UNCACHED` en el nombre de la versión (igual que la insignia UNCACHED del pack), así que necesita que tu formateador la escriba. Se añaden pegando una dirección en **Quick filters → Import**. Qué hace cada una, cómo se probaron y sus límites están en [`quick-filters/README.md`](quick-filters/README.md).
 
 ## Quitarlo
 
