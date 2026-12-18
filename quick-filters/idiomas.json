@@ -1,7 +1,7 @@
 {
   "quickFilters": [
     {
-      "name": "Español",
+      "name": "🇪🇸 Español",
       "query": "/^spanish$|(^|[^a-z])(castellano|espa[ñn]ol|esp[-_. ]?cast|es[-_]es|es[-_]en)($|[^a-z])|\\[(esp|[^\\]]*(spanish|espa[ñn]ol)[^\\]]*)\\]/",
       "fields": [
         "languages",
@@ -10,21 +10,21 @@
       ]
     },
     {
-      "name": "Inglés",
+      "name": "🇬🇧 Inglés",
       "query": "/^english$/",
       "fields": [
         "languages"
       ]
     },
     {
-      "name": "No reconocido",
+      "name": "🌍 No reconocido",
       "query": "/^$|^unknown$/",
       "fields": [
         "languages"
       ]
     },
     {
-      "name": "Español Uncached",
+      "name": "🇪🇸 Español UNCACHED",
       "query": "uncached spanish",
       "fields": [
         "name",

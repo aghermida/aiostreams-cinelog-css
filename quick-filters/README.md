@@ -6,7 +6,7 @@ Aquí hay dos archivos. Importa solo el que quieras.
 
 | Archivo | Pastillas |
 |---|---|
-| `idiomas.json` | **Español**, **Inglés**, **No reconocido**, **Español Uncached** |
+| `idiomas.json` | **🇪🇸 Español**, **🇬🇧 Inglés**, **🌍 No reconocido**, **🇪🇸 Español UNCACHED** |
 | `idiomas-extra.json` (opcional) | **Latino** |
 
 ## Cómo añadirlos
@@ -26,17 +26,17 @@ AIOStreams guarda el idioma de cada versión como una lista, un idioma por líne
 
 | Pastilla | Qué enseña | Dónde mira |
 |---|---|---|
-| **Español** | Versiones con audio en español: idioma «Spanish», o «castellano», «español», `[ESP]`, `ES-EN`, `ES_ES` o «Spanish» entre corchetes en el nombre del archivo o de su carpeta | idioma, archivo y carpeta |
-| **Inglés** | Versiones con audio en inglés (también las que traen más idiomas) | idioma |
-| **No reconocido** | Versiones a las que AIOStreams no ha podido poner idioma (lista vacía o «Unknown») | idioma |
-| **Español Uncached** | Español **y** sin caché en el servicio de descarga: las que habría que bajar antes de ver | nombre e idioma |
+| **🇪🇸 Español** | Versiones con audio en español: idioma «Spanish», o «castellano», «español», `[ESP]`, `ES-EN`, `ES_ES` o «Spanish» entre corchetes en el nombre del archivo o de su carpeta | idioma, archivo y carpeta |
+| **🇬🇧 Inglés** | Versiones con audio en inglés (también las que traen más idiomas) | idioma |
+| **🌍 No reconocido** | Versiones a las que AIOStreams no ha podido poner idioma (lista vacía o «Unknown») | idioma |
+| **🇪🇸 Español UNCACHED** | Español **y** sin caché en el servicio de descarga: las que habría que bajar antes de ver | nombre e idioma |
 | **Latino** | «Latino» como idioma, o `latino` / `latam` en el nombre del archivo | idioma, archivo y carpeta |
 
-**Español Uncached** son dos palabras (`uncached spanish`) que tienen que aparecer las dos: «UNCACHED» en el nombre y «Spanish» en el idioma. Como una pastilla no se puede combinar con otra, las dos condiciones van en la misma búsqueda. Para el idioma solo usa el que AIOStreams ha detectado (no mira el nombre del archivo), así no se cuelan títulos como *The Spanish Princess*.
+**🇪🇸 Español UNCACHED** son dos palabras (`uncached spanish`) que tienen que aparecer las dos: «UNCACHED» en el nombre y «Spanish» en el idioma. Como una pastilla no se puede combinar con otra, las dos condiciones van en la misma búsqueda. Para el idioma solo usa el que AIOStreams ha detectado (no mira el nombre del archivo), así no se cuelan títulos como *The Spanish Princess*.
 
 ## Qué necesita de tu formateador
 
-Los filtros rápidos no tienen ningún campo de «está en caché»: lo único que ven es el texto que escribe tu formateador. Por eso **Español Uncached** (y la insignia UNCACHED del pack de insignias de este repositorio) buscan una palabra concreta, `UNCACHED`, en el nombre de la versión. Si tu formateador no la escribe, esa pastilla no encontrará nada.
+Los filtros rápidos no tienen ningún campo de «está en caché»: lo único que ven es el texto que escribe tu formateador. Por eso **🇪🇸 Español UNCACHED** (y la insignia UNCACHED del pack de insignias de este repositorio) buscan una palabra concreta, `UNCACHED`, en el nombre de la versión. Si tu formateador no la escribe, esa pastilla no encontrará nada.
 
 Una forma de que la escriba es esta plantilla para el **nombre** del formateador. Marca solo lo que está **sin** caché y deja en paz lo demás:
 
@@ -59,7 +59,7 @@ Dos detalles de la sintaxis de AIOStreams, porque fallan sin avisar (el trozo ro
 
 Las cinco expresiones las lee el lector de filtros de AIOStreams (una copia de su lógica, sacada de su código) y se probaron así:
 
-- **2.216 versiones reales.** Español, Inglés, No reconocido y Latino dan 630, 1.203, 723 y 22 (Español sube a unas 639 con el campo de carpeta de AIOStreams, que esa muestra no tenía). **Español Uncached da 0 con esa muestra**, porque sus nombres son de otro formato de formateador y ninguna estaba marcada.
+- **2.216 versiones reales.** 🇪🇸 Español, 🇬🇧 Inglés, 🌍 No reconocido y Latino dan 630, 1.203, 723 y 22 (Español sube a unas 639 con el campo de carpeta de AIOStreams, que esa muestra no tenía). **🇪🇸 Español UNCACHED da 0 con esa muestra**, porque sus nombres son de otro formato de formateador y ninguna estaba marcada.
 - **Esas mismas versiones con el nombre de la plantilla de arriba**, marcando una de cada tres como sin caché y una de cada 17 como de biblioteca: de 695 sin caché, 189 están en español y la pastilla encuentra esas 189, ni una más ni una menos.
 - **9 casos inventados** para las trampas (sin caché pero en inglés, de biblioteca, español solo en subtítulos, un título con «Spanish», mayúsculas distintas…). Los 9 salen bien.
 
@@ -71,5 +71,5 @@ No se pudo comprobar:
 
 ## Límites conocidos
 
-- «Spanish» suelto en el nombre del archivo sin corchetes (por ejemplo `Pelicula.DVDRip.Spanish.avi`) no cuenta en **Español**, porque se confundiría con títulos de películas. En la prueba eran 2 de 2.216. Tampoco cuenta `ESP` sin corchetes; sí `[ESP]`.
-- «No reconocido» no quiere decir que no tenga idioma: muchas de esas versiones (casi una de cada tres) son simplemente archivos cuyo nombre no dice nada del idioma.
+- «Spanish» suelto en el nombre del archivo sin corchetes (por ejemplo `Pelicula.DVDRip.Spanish.avi`) no cuenta en **🇪🇸 Español**, porque se confundiría con títulos de películas. En la prueba eran 2 de 2.216. Tampoco cuenta `ESP` sin corchetes; sí `[ESP]`.
+- «🌍 No reconocido» no quiere decir que no tenga idioma: muchas de esas versiones (casi una de cada tres) son simplemente archivos cuyo nombre no dice nada del idioma.
