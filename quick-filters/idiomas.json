@@ -25,7 +25,7 @@
     },
     {
       "name": "Español Uncached",
-      "query": "/^(?:📚library\\s*)?(?:\\[[a-z]{2,3}\\](?!\\s*⚡)|.*(?:⏳|sin cach[eé]|uncached|not ready)).*\\bspanish\\b/",
+      "query": "uncached spanish",
       "fields": [
         "name",
         "languages"

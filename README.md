@@ -18,7 +18,7 @@ Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una
 
 ## Insignias de las versiones (pack completo, opcional)
 
-El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Las 60 insignias de texto (idiomas, ediciones, codificador, calidad, resolución, vídeo, audio y canales) están dibujadas de nuevo con la letra DM Sans, sin iconos, en el negro de CineLog sobre un relleno liso con esquinas de 4 px. Los colores ya vienen dentro del pack: la escala de calidad es azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. En los idiomas, ESPAÑOL va en dorado, ENGLISH en azul, MULTI en verde y LATINO en rojo. Los 30 logos de marca (los servicios de streaming, TorBox, RD, IMAX, Dolby y DTS) se quedan como son. Es independiente del CSS: funciona sin él.
+El pack con las 90 insignias de la lista de versiones: servicio, idioma, ediciones, streaming, codificador, calidad, resolución, IMAX, vídeo, audio y canales. Las 60 insignias de texto (idiomas, ediciones, codificador, calidad, resolución, vídeo, audio y canales) están dibujadas de nuevo con la letra DM Sans, sin iconos, en el negro de CineLog sobre un relleno liso con esquinas de 4 px. Los colores ya vienen dentro del pack: la escala de calidad es azul = lo mejor, luego verde, amarillo, naranja y rojo = lo peor. En los idiomas, ESPAÑOL va en dorado, ENGLISH en azul, MULTI en verde y LATINO en rojo. Los 30 logos de marca (los servicios de streaming, TorBox, RD, IMAX, Dolby y DTS) se quedan como son. Es independiente del CSS: funciona sin él. La insignia UNCACHED busca la palabra `UNCACHED` en el nombre de la versión, así que tu formateador tiene que escribirla (hay una plantilla en [`quick-filters/README.md`](quick-filters/README.md)).
 
 1. En AIOStreams: **Badges → Packs**, pega esta dirección y pulsa **Add**:
 
@@ -32,7 +32,7 @@ Las 90 imágenes están en `badges/img/` (unos 660 KB), así que el pack no depe
 
 ## Filtros rápidos de idioma (opcional)
 
-Las pastillas de encima de la lista de versiones: **Español**, **Inglés**, **No reconocido** y **Español Uncached** (español que aún no está en caché), más dos de regalo, **Español Cached** y **Latino**. Se añaden pegando una dirección en **Quick filters → Import**. Qué hace cada una, cómo se probaron y sus límites están en [`quick-filters/README.md`](quick-filters/README.md).
+Las pastillas de encima de la lista de versiones: **Español**, **Inglés**, **No reconocido** y **Español Uncached** (español que aún no está en caché), más una de regalo, **Latino**. **Español Uncached** busca la palabra `UNCACHED` en el nombre de la versión (igual que la insignia UNCACHED del pack), así que necesita que tu formateador la escriba. Se añaden pegando una dirección en **Quick filters → Import**. Qué hace cada una, cómo se probaron y sus límites están en [`quick-filters/README.md`](quick-filters/README.md).
 
 ## Quitarlo
 

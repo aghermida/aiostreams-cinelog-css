@@ -1,14 +1,6 @@
 {
   "quickFilters": [
     {
-      "name": "Español Cached",
-      "query": "/^(?:📚library\\s*)?(?:\\[[a-z]{2,3}\\]\\s*⚡|\\[[a-z]{2,3}⚡\\]).*\\bspanish\\b/",
-      "fields": [
-        "name",
-        "languages"
-      ]
-    },
-    {
       "name": "Latino",
       "query": "/^latino$|(^|[^a-z])(latino|latam)($|[^a-z])/",
       "fields": [
