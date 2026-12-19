@@ -30,14 +30,17 @@ https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/quick-fi
 
 **Si AIOStreams rechaza la dirección de `raw.githubusercontent.com`** (la sirve como texto plano), usa la de jsDelivr, que la sirve como JSON. Su copia se renueva hasta cada 12 horas.
 
+# Badges
 ```
 https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/badges/cinelog.json
 ```
 
+# Quick Filters (ES/EN/UNK)
 ```
 https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/quick-filters/idiomas.json
 ```
 
+# Quick Filters (ES/EN/UNK/ES unc)
 ```
 https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/quick-filters/idiomas-extra.json
 ```
