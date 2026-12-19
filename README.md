@@ -4,6 +4,44 @@ Un archivo CSS que cambia el aspecto de AIOStreams (su cliente web): fondo oscur
 
 Probado con AIOStreams 2.39.1 (nightly 2026.12.13.1639), en escritorio y con una pantalla de móvil simulada.
 
+## Enlaces para copiar
+
+Pega cada dirección donde se indica. En GitHub, cada bloque tiene arriba a la derecha un botón para copiarlo.
+
+**Insignias** (pack completo, 90 insignias). En AIOStreams: **Badges → Packs → Add**.
+
+```
+https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/badges/cinelog.json
+```
+
+**Filtros rápidos de idioma.** En AIOStreams: **Settings → Playback → Versions → Quick filters → Import**. Puedes importar uno, otro o los dos.
+
+**Español**, **Inglés**, **No reconocido** y **Español Uncached**:
+
+```
+https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/quick-filters/idiomas.json
+```
+
+**Latino** (opcional):
+
+```
+https://raw.githubusercontent.com/aghermida/aiostreams-cinelog-css/main/quick-filters/idiomas-extra.json
+```
+
+**Si AIOStreams rechaza la dirección de `raw.githubusercontent.com`** (la sirve como texto plano), usa la de jsDelivr, que la sirve como JSON. Su copia se renueva hasta cada 12 horas.
+
+```
+https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/badges/cinelog.json
+```
+
+```
+https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/quick-filters/idiomas.json
+```
+
+```
+https://cdn.jsdelivr.net/gh/aghermida/aiostreams-cinelog-css@main/quick-filters/idiomas-extra.json
+```
+
 ## Usarlo
 
 1. En AIOStreams: **Settings → Theme → Custom CSS**. Pon esta línea como **primera** del cuadro:
